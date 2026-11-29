@@ -1238,6 +1238,15 @@
       <div class="setup-icon">🔑</div>
       <h2>צריך את הקישור האישי</h2>
       <p>הדף הזה נפתח רק דרך הקישור האישי שלך.<br>בקש אותו מאבא, ואז הוסף אותו למסך הבית.</p>
+      <!-- 29/11/2026: a link sent in WhatsApp next to Hebrew text arrives cut at the
+           "?", or opens in WhatsApp's own browser. Pasting the whole message here works
+           whatever got linked. -->
+      <div class="form-group" style="margin-top:18px">
+        <label for="pasteLinkInput">📋 יש לך את הקישור? הדבק/י אותו כאן</label>
+        <input type="text" id="pasteLinkInput" dir="ltr" autocomplete="off" placeholder="https://…?child=…" />
+      </div>
+      <button class="btn-primary" id="pasteLinkBtn" onclick="openPastedLink()">🔓 פתח</button>
+      <p id="pasteLinkError" style="color:#e11d48;font-size:0.85em;margin-top:8px" hidden>לא מצאתי קישור אישי בטקסט הזה. העתק/י את כל ההודעה מאבא ונסה/י שוב.</p>
     </div>
   </div>
 
@@ -2059,6 +2068,23 @@ applyNamePlaceholders();
 renderEmojiPickers();
 selectGender('setupGenderPicker',    gender);
 selectGender('settingsGenderPicker', gender);
+
+// The link screen's paste box: find child= (and look=) anywhere in the pasted text,
+// then reload through the normal link so boot saves the key as for a tapped link.
+function parsePastedLink(text) {
+  const t = String(text || '');
+  const c = t.match(/[?&]child=([a-z0-9]{8,})/i);
+  const l = t.match(/[?&]look=([a-z]+)/i);
+  return c ? { child: c[1], look: l ? l[1].toLowerCase() : (window.__CHILD_BOOT__ && window.__CHILD_BOOT__.look) || null } : null;
+}
+function openPastedLink() {
+  const found = parsePastedLink(document.getElementById('pasteLinkInput').value);
+  const err = document.getElementById('pasteLinkError');
+  if (!found) { err.hidden = false; return; }
+  err.hidden = true;
+  location.replace('?child=' + encodeURIComponent(found.child) + (found.look ? '&look=' + encodeURIComponent(found.look) : ''));
+}
+document.getElementById('pasteLinkInput').addEventListener('keydown', e => { if (e.key === 'Enter') openPastedLink(); });
 
 // No key means this device was never given a link. Show that, and do not touch
 // Firebase at all — connecting without a path is how stray nodes get created.
