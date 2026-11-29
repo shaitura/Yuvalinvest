@@ -1,0 +1,18 @@
+{
+  "id": "./?look=ziv",
+  "name": "מסע ההשקעות של זיוי",
+  "short_name": "זיוי",
+  "description": "מעקב השקעות לילדים במדד S&P 500",
+  "start_url": "./?look=ziv",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1f0a13",
+  "theme_color": "#e11d48",
+  "orientation": "portrait",
+  "lang": "he",
+  "dir": "rtl",
+  "icons": [
+    { "src": "icon-ziv.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-ziv.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
