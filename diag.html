@@ -55,7 +55,7 @@ row(missing.length ? 'bad' : 'ok', 'Syntax support:', missing.length ? 'MISSING:
 var keys = {};
 try {
   row('info', 'Stored look:', localStorage.getItem('yuvalinvest.look') || '(none)');
-  ['yuval', 'aviv'].forEach(function (l) {
+  ['yuval', 'aviv', 'ziv'].forEach(function (l) {
     var v = localStorage.getItem('yuvalinvest.child.' + l);
     keys[l] = v;
     row(v ? 'ok' : 'bad', 'Key for ' + l + ':', v ? 'stored (' + v.length + ' chars, starts ' + v.slice(0, 2) + '..)' : 'NOT stored');
@@ -124,7 +124,7 @@ loadScript('vendor/firebase-10.12.0/firebase-app-compat.js', function (e1) {
         projectId: 'yuvalinvest-3c538' });
     } catch (e) { return setRow(fbRow, 'bad', 'init failed: ' + e.message); }
     setRow(fbRow, 'ok', 'library loaded');
-    ['yuval', 'aviv'].forEach(function (l) {
+    ['yuval', 'aviv', 'ziv'].forEach(function (l) {
       if (!keys[l]) return;
       var d = row('info', 'Data for ' + l + ':', 'reading...');
       var done = false;
