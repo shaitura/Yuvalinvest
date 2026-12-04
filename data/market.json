@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-03T21:00:15Z",
+  "updatedAt": "2026-12-04T10:40:53Z",
   "sp500": {
-    "price": 7401.26,
-    "prevClose": 7404.2,
-    "asOf": "2026-12-02",
+    "price": 7405.98,
+    "prevClose": 7401.26,
+    "asOf": "2026-12-03",
     "intraday": false,
     "source": "cboe-close"
   },
