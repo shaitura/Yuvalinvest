@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T06:35:22Z",
+  "updatedAt": "2026-12-11T10:55:26Z",
   "sp500": {
     "price": 7046.57,
     "prevClose": 7258.07,
@@ -8,8 +8,8 @@
     "source": "cboe-close"
   },
   "usdIls": {
-    "rate": 3.285,
-    "asOf": "2026-12-10",
+    "rate": 3.326,
+    "asOf": "2026-12-11",
     "source": "boi"
   }
 }
