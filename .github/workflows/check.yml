@@ -1,0 +1,27 @@
+# GitHub Pages publishes whatever reaches main, with no build to fail. This is the only gate before a merge.
+name: Check site
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node scripts/check-site.mjs
+      - name: Database rules are not published by a merge
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          if ! git diff --quiet "origin/$BASE...HEAD" -- database.rules.json; then
+            echo "::error::database.rules.json changed. A merge does not publish it: run 'firebase deploy --only database' from the computer."
+            exit 1
+          fi
